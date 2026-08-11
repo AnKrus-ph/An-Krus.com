@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An Krus Student Publication</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <section id="Home" class="py-16 bg-gray-50">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary: #002366; /* Royal Blue */
+            --secondary: #0F52BA; /* Slightly lighter royal blue */
+            --accent: #FFD700; /* Gold/Yellow */
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0, 35, 102, 0.9) 0%, rgba(15, 82, 186, 0.9) 100%);
+        }
+        
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .article-card {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .featured-article {
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.5)
+    ),
+    url('https://i.imgur.com/B24ggQp.jpeg');
+
+    background-size: cover;
+    background-position: center;
+
+    /* Spacing and separation */
+    margin-bottom: 40px;
+    padding: 30px;
+    
+    /* Make it visually separate */
+    border: 2px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Fix for footer border color */
+        .footer-border {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Fix for image aspect ratios */
+        .image-cover {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Logo styling */
+        .logo-img {
+            height: 50px;
+            width: auto;
+            max-width: 350px;
+        }
+        
+        /* Pulse animation for CTA buttons */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* News section styles */
+        .news-tabs {
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .news-tab {
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .news-tab:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .news-tab.active:after {
+            width: 100%;
+        }
+        
+        .news-tab.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .news-article {
+            transition: all 0.3s ease;
+        }
+        
+        .news-article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .news-load-more {
+            transition: all 0.3s ease;
+        }
+        
+        .news-load-more:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 scroll-smooth">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <!-- Logo image with text -->
+                <div class="logo-container flex items-center space-x-3">
+                    <img src="https://i.imgur.com/lVIrJ5z.jpeg"
+                          alt="An Krus Logo"
+                          class="logo-img">
+                    <span class="heading-font text-2xl font-bold hidden sm:block" style="color: var(--primary);"></span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#Home" class="nav-link font-medium" style="color: var(--primary);">Home</a>
+                <a href="#news" class="nav-link text-gray-600 hover:text-blue-800 font-medium">News</a>
+                <a href="#features" class="nav-link text-gray-600 hover:text-blue-800 font-medium">Featured Story</a>
+                <a href="#opinion" class="nav-link text-gray-600 hover:text-blue-800 font-medium">Opinion</a>
+                <a href="#editorial-board" class="nav-link text-gray-600 hover:text-blue-800 font-medium">Editorial Board</a>
+                <a href="#about" class="nav-link text-gray-600 hover:text-blue-800 font-medium">About</a>
+            </div>
+            
+            <div class="md:hidden">
+                <button id="menu-toggle" class="focus:outline-none" style="color: var(--primary);">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-2 px-4 shadow-lg">
+            <a href="#Home" class="block py-2 font-medium" style="color: var(--primary);">Home</a>
+            <a href="#news" class="block py-2 text-gray-600 hover:text-blue-800 font-medium">News</a>
+            <a href="#features" class="block py-2 text-gray-600 hover:text-blue-800 font-medium">Featured Story</a>
+            <a href="#opinion" class="block py-2 text-gray-600 hover:text-blue-800 font-medium">Opinion</a>
+            <a href="#editorial-board" class="block py-2 text-gray-600 hover:text-blue-800 font-medium">Editorial Board</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-blue-800 font-medium">About</a>
+        </div>
+    </nav>
+    
+<!-- Hero Section -->
+<header class="relative text-white py-20 bg-cover bg-center flex items-center justify-center text-center" style="background-image: url('https://i.imgur.com/UcTwqR8.png');">
+    <!-- Blur and dark overlay -->
+    <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm"></div>
+
+    <!-- Centered Content -->
+    <div class="relative z-10 max-w-3xl px-4">
+        <h1 class="heading-font text-5xl md:text-6xl font-bold mb-4">Welcome to An Krus</h1>
+        <h2 class="text-2xl md:text-3xl font-medium mb-6">
+            The Official Student Media Organization of Holy Cross College of Carigara, Incorporated ✒️
+        </h2>
+        <p class="text-lg">
+            Bringing you the latest news, features, opinions and sports from our campus community.
+            Write With A Heart.
+        </p>
+    </div>
+</header>
+
+    <section id="latest" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+
+        <!-- Section Header -->
+        <div class="text-center mb-12">
+
+            <span
+                class="text-sm font-semibold tracking-wider uppercase px-4 py-1 rounded-full inline-block"
+                style="background-color: rgba(0, 35, 102, 0.1); color: var(--primary);">
+                Latest Updates
+            </span>
+
+            <h2
+                class="heading-font text-3xl font-bold mt-4"
+                style="color: var(--primary);">
+                Campus News & Stories
+            </h2>
+
+            <div class="w-24 h-1 bg-yellow-500 mx-auto mt-4 mb-5"></div>
+
+            <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                Stay updated with the latest news, stories, opinions, and updates
+                from our campus community.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+        <!-- News Categories -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+
+            <a href="#campus-news"
+               class="px-5 py-2 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition">
+                Campus News
+            </a>
+
+            <a href="#sports-news"
+               class="px-5 py-2 rounded-full bg-white border border-gray-300 text-gray-700 font-medium hover:bg-blue-50 transition">
+                Sports News
+            </a>
+
+            <a href="#editorial"
+               class="px-5 py-2 rounded-full bg-white border border-gray-300 text-gray-700 font-medium hover:bg-blue-50 transition">
+                Editorial
+            </a>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- CAMPUS NEWS -->
+        <!-- ========================= -->
+
+        <div id="campus-news" class="mb-20 scroll-mt-24">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-blue-600 rounded-full"></div>
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                    Campus News
+                </h3>
+            </div>
+
+            <!-- Article -->
+            <article class="bg-white rounded-xl overflow-hidden shadow-lg border-2 border-gray-200">
+
+                <!-- Image -->
+                <div class="h-64 overflow-hidden relative border-b-2 border-gray-200">
+
+                    <a href="https://i.imgur.com/QgSLNsV.jpeg"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        <img src="https://i.imgur.com/QgSLNsV.jpeg"
+                             alt="Article image"
+                             class="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-500">
+
+                    </a>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+
+                    <span class="absolute top-4 left-4 bg-yellow-500 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">
+                        New
+                    </span>
+
+                </div>
+
+
+                <!-- Article Content -->
+                <div class="p-6 md:p-8">
+
+                    <span class="text-sm font-medium"
+                          style="color: var(--secondary);">
+                        Campus News
+                    </span>
+
+                    <h4 class="text-2xl md:text-3xl font-bold mt-2 mb-6 text-gray-800">
+                        𝑩𝒖𝒈𝒂𝒍: 𝑵𝒐 𝒐𝒏𝒆 𝒊𝒔 𝒕𝒐 𝒃𝒆 𝒇𝒐𝒓𝒈𝒐𝒕𝒕𝒆𝒏 𝒊𝒏 𝑴𝒂𝒓𝒂𝒘𝒊
+                    </h4>
+
+
+                    <!-- Article Text -->
+                    <div class="text-gray-700 leading-7">
+
+                        <p class="mb-5">
+                            “Basically, we have to remind ourselves that no one is to be forgotten,” Bro. Rico Ivan Bugal said as the Caravan for Peace and Solidarity: Padayon Prelatura sa Marawi brought its call for peace, solidarity, and hope to Holy Cross College of Carigara, Incorporated (HCCCI) on August 5, 2026.
+                        </p>
+
+                        <p class="mb-5">
+                            Bugal, part of the Jesuit Volunteers Program Batch 47 assigned to Aid to the Church in Need Philippines (ACN Philippines), said the Church in Marawi should continue to receive support from communities.
+                        </p>
+
+                        <p class="mb-5">
+                            “The church in Marawi should never be forgotten because peace building and giving hope to others is a shared responsibility of the community,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            Bugal said the caravan seeks to promote peacebuilding, restore the Marawi Cathedral, and raise awareness about persecuted and suffering communities.
+                        </p>
+
+                        <p class="mb-5">
+                            “Basically, the main purpose of the caravan is to show solidarity with our brothers and sisters in Marawi which is to promote peace—peace building and of course to restore the cathedral of Marawi,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            He also emphasized the importance of remembering the people of Marawi through continued prayer and solidarity.
+                        </p>
+
+                        <p class="mb-5">
+                            “Marawi will never be forgotten because we are here praying for them, we are here ready to help them, and we are here to be in solidarity with them,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            Bugal recalled a student in Batangas whose desire to donate showed him that even a small contribution can make an impact.
+                        </p>
+
+                        <p class="mb-5">
+                            “That’s the time I realize that even with the simple 5 peso coin a student really can help this big initiative of Aid to the Church in Need and with that experience I had in mind that students really can have can give and can contribute a greater impact to the community,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            The caravan also features a restored image of Our Lady of Marawi, which Bugal said represents the suffering experienced during the 2017 Marawi Siege and the hope of the people of Marawi.
+                        </p>
+
+                        <p class="mb-5">
+                            “Yes, the image we have now is a restored image, in that image that was beheaded last 2017, as you can see in our exhibit and that was played at this morning, this shows the desecration and the destruction that was made to Our Lady, so we are bringing this caravan featuring this image because this is our sign of hope, this is our sign of solidarity with the people of Marawi,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            Bugal said the caravan’s most memorable achievement has been witnessing different members of the Church come together in support of Marawi.
+                        </p>
+
+                        <p class="mb-5">
+                            “I am convinced that the most memorable achievement of this caravan is seeing educators, students, the priests in different dioceses, archdioceses come and unite into prayer and solidarity,” he said.
+                        </p>
+
+                        <p class="mb-5">
+                            The caravan continues to visit schools, churches, and institutions to raise awareness and encourage communities to support the people of Marawi.
+                        </p>
+
+                        <p class="mb-5">
+                            It will proceed to the Archdiocese of Cebu, followed by Cagayan de Oro, Davao, Zamboanga, Ozamiz, and Marawi.
+                        </p>
+
+                        <p class="mb-5">
+                            The caravan is scheduled to end in Marawi on November 20, 2026, with the blessing of the new cathedral.
+                        </p>
+
+                        <p class="mb-5">
+                            Aid to the Church in Need Philippines (ACN Philippines) is a pontifical foundation supporting Christians experiencing persecution, suffering, conflict, poverty, and hardship. Internationally, ACN is approaching its 80th year, while its Philippine chapter will celebrate its 10th anniversary as a pontifical foundation. The Caravan for Peace and Solidarity: Padayon Prelatura sa Marawi is one of its initiatives to raise awareness and support the Church in Marawi.
+                        </p>
+
+                        <p class="mb-5">
+                            As the caravan continues its journey, Bugal left students and supporters with a message of hope.
+                        </p>
+
+                        <p class="font-semibold text-gray-800">
+                            “Share the light, keep it lit,” he said.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Author -->
+                    <div class="mt-8 pt-5 border-t-2 border-gray-200 text-sm text-gray-500">
+                        <p>
+                            By Charm Eizen | Associate Editor
+                        </p>
+
+                        <p class="mt-1">
+                            August 10, 2026
+                        </p>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- SPORTS NEWS -->
+        <!-- ========================= -->
+
+        <div id="sports-news"
+             class="mb-20 scroll-mt-24">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-green-600 rounded-full"></div>
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                    Sports News
+                </h3>
+            </div>
+
+            <div class="bg-white rounded-xl border-2 border-gray-200 shadow-md p-8 text-center">
+
+                <i class="fas fa-trophy text-4xl text-yellow-500 mb-4"></i>
+
+                <h4 class="text-xl font-bold text-gray-800 mb-2">
+                    Sports News Coming Soon
+                </h4>
+
+                <p class="text-gray-600">
+                    Stay tuned for the latest sports updates, competitions, and achievements from our students and athletes.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- EDITORIAL -->
+        <!-- ========================= -->
+
+        <div id="editorial"
+             class="mb-10 scroll-mt-24">
+
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-purple-600 rounded-full"></div>
+
+                <h3 class="text-2xl font-bold text-gray-800">
+                    Editorial
+                </h3>
+            </div>
+
+            <div class="bg-white rounded-xl border-2 border-gray-200 shadow-md p-8 text-center">
+
+                <i class="fas fa-pen-nib text-4xl text-purple-600 mb-4"></i>
+
+                <h4 class="text-xl font-bold text-gray-800 mb-2">
+                    Editorials Coming Soon
+                </h4>
+
+                <p class="text-gray-600">
+                    Read opinions, perspectives, and insights from our student writers and editorial team.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+    </div>
+
+</div>
+
+<!-- LARGE SPACE BEFORE NEXT SECTION -->
+<div class="h-16"></div>
+
+<!-- NEXT SECTION GOES HERE -->
+<section>
+    <!-- Add your next section here -->
+</section>
+
+    <!-- Featured Article -->
+    <section id="features" class="py-20 featured-article text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl bg-black/30 backdrop-blur-sm rounded-xl p-8">
+                <span class="text-sm font-medium bg-white px-3 py-1 rounded-full inline-block" style="color: var(--primary);">Featured Story</span>
+                <h2 class="heading-font text-3xl md:text-4xl font-bold mt-4 mb-6">𝑷𝑨𝑫𝑨𝒀𝑶𝑵 𝑷𝑹𝑬𝑳𝑨𝑻𝑼𝑹𝑨 𝑺𝑨 𝑴𝑨𝑹𝑨𝑾𝑰</h2>
+                <p class="text-lg mb-8">Holy Crossians! Inaanyayahan tayo ng Aid to the Church in Need Philippines (ACN Philippines) na makiisa sa kanilang programa na naglalayong palawakin ang kamalayan hinggil sa kalagayan ng mga Kristiyanong dumaranas ng pag-uusig at isulong ang pagkakaisa sa pamamagitan nang pagkalap ng pondo para sa pagpapatayo ng Pro-Katedral ng Marawi. Makialam, magbigay-alam, at makiisa sa makabuluhang programang ito upang matulungan natin ang ating mga kapwa Kristiyano sa Marawi.</p>
+                <div class="flex items-center mb-6">
+                    <div>
+                        <p class="font-medium">Peter Amarante</p>
+                        <p class="text-sm text-gray-300">Writer</p>
+                    </div>
+                </div>
+        </div>
+    </section>
+
+    <!-- Opinion Section -->
+    <section id="opinion" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-3xl font-bold" style="color: var(--primary);">Voice of the Campus</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto mt-2">Thought-provoking perspectives from students and faculty</p>
+                <div class="w-24 h-1 bg-yellow-500 mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Opinion 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4 border-2" style="border-color: var(--accent);">
+                            <img src="https://scontent.fmnl4-3.fna.fbcdn.net/v/t39.30808-6/468205625_122127414536546283_7898907358573947891_n.jpg?stp=dst-jpg_s600x600_tt6&_nc_cat=110&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHlrNcVxh2PUQQ2cH2fYm1o0faFpeJCN-HR9oWl4kI34SZKLN16iGlBt-JdEGDTxCwfRM3T1ejlIkJfhMxtNPWT&_nc_ohc=0ANI6orJwJMQ7kNvwFBVIj-&_nc_oc=AdlHUP2aQxslugaI2QLRuX1HgD8LalfJYpvIqaaLQ0sXA4q9QXFiGyh6mI-djUC5Ezk&_nc_zt=23&_nc_ht=scontent.fmnl4-3.fna&_nc_gid=72QcGwlU_8oc9KMcitCaaQ&oh=00_AfIIRipEaE7IddXrzxEUngI5RJjh13Ozafxl5TqQSCtpTw&oe=68292DC5"
+                                  alt="Author"
+                                  class="image-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Gelian Hanopol</h4>
+                            <p class="text-sm text-gray-500">Editor-in-Chief</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Editors Note</h3>
+                    <p class="text-gray-600 mb-4">
+<p class="mb-4">Holycrossians, every story begins with a voice, and every voice deserves to be heard.</p>
+
+<p class="mb-4">Welcome to this issue of our school publication, where we bring together stories that capture every student’s experiences, achievements, and voices within our school community. From the latest happenings on campus to inspiring stories and student perspectives, each article offers a glimpse into the moments that make our school a meaningful community.</p>
+
+<p class="mb-4">Through this publication, we invite you to look beyond the headlines and discover the people, moments, and experiences that make our school more than just a place of learning.</p>
+
+We hope these stories keep you informed, inspire each one of you, and encourage you to see the value behind every story we share.</p>
+                    <a href="#" class="text-sm font-medium flex items-center" style="color: var(--secondary);">
+                    </a>
+                </div>
+                <!-- Opinion 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4 border-2" style="border-color: var(--accent);">
+                            <img src="https://i.imgur.com/U2gub3E.jpeg"
+                                  alt="Author"
+                                  class="image-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Jovie Ann Basi </h4>
+                            <p class="text-sm text-gray-500">Technical Adviser</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">The Students We Should Be Listening To</h3>
+                    <p class="text-gray-600 mb-4">
+Listening to students means recognizing their voices, experiences, and perspectives as valuable parts of the learning process. Students are not merely recipients of knowledge; they are active participants whose insights, needs, and ideas can help make learning more meaningful, responsive, and relevant.</p>
+                    <a href="#" class="text-sm font-medium flex items-center" style="color: var(--secondary);">
+                    </a>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+  <!-- Editorial Board Section -->
+<section id="editorial-board" class="py-16 editorial-board">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="heading-font text-3xl font-bold" style="color: var(--primary);">Editorial Board</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mt-2">
+                Meet the talented team behind An Krus Student Publication
+            </p>
+            <div class="w-24 h-1 bg-yellow-500 mx-auto mt-4"></div>
+
+            <!-- Image inserted below text -->
+            <div class="mt-8">
+                <img src="IMG"
+                     alt="Editorial Board"
+                     class="mx-auto mt-4 max-w-xl w-full h-auto rounded-md shadow-md">
+            </div>
+        </div>
+    </div>
+</section>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+                <!-- Board Member 1 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Gelian Hanopol</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Editor-in-Chief</span>
+                </div>
+
+                <!-- Board Member 2 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Charm Eizen Hinoguin</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Associate Editor</span>
+                </div>
+
+                <!-- Board Member 3 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Margaux Denise Piangco</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Managing Editor</span>
+                </div>
+
+                <!-- Board Member 4 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="https://i.imgur.com/64RMqzT.jpeg" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Kimberly Caith Dollete</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Circulation Manager</span>
+                </div>
+
+                <!-- Board Member 5 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Khalil Grecko Juntilla</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head News Editor</span>
+                </div>
+
+                <!-- Board Member 6 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Seth Dylan Tiston</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Feature Editor</span>
+                </div>
+
+                <!-- Board Member 10 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Isiah Monique Benusa</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Cartoonist</span>
+                </div>
+                
+                <!-- Board Member 12 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Alejandro Orutula</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Layout Artist</span>
+                </div>
+                
+                <!-- Board Member 13 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="https://i.imgur.com/Wl2hoZE.jpeg" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Euno Nijel Maceda</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Photojournalist</span>
+                </div>
+                
+                <!-- Board Member 14 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Chrishiel Ann Nierves</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Associate Photojournalist</span>
+                </div>
+                
+                <!-- Board Member 15 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Steven Rañin</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Multimedia Producer</span>
+                </div>
+                
+                <!-- Board Member 16 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Judeah Ashley Cular</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Associate Multimedia Producer</span>
+                </div>
+                
+                <!-- Board Member 17 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Cassandra Abelyn Balagbis</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Head Radio Broadcaster</span>
+                </div>
+                
+                <!-- Board Member 17.1 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="IMG" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Jan Rhed Cabaltera</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Associate Radio Broadcaster</span>
+                </div>
+
+                <!-- Board Member 18 -->
+                <div class="board-member rounded-lg overflow-hidden shadow-md p-6 text-center">
+                    <div class="member-photo rounded-full overflow-hidden mx-auto mb-4">
+                        <img src="https://i.imgur.com/U2gub3E.jpeg" 
+                             alt="" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-bold mb-1">Jovie Ann Basi</h3>
+                    <span class="text-sm px-3 py-1 rounded-full position-badge">Technical Adviser</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="heading-font text-3xl font-bold mb-6" style="color: var(--primary);">About An Krus</h2>
+                    <p class="text-gray-600 mb-4">An Krus is the official student media organization of Holy Cross College of Carigara Incorporated. We are committed to delivering accurate, timely, and relevant news to the campus community.</p>
+                    <p class="text-gray-600 mb-6">Our team of student journalists, photographers, and editors work tirelessly to cover campus events, student life, sports, and important issues affecting our community. We strive to uphold the highest standards of journalism while fostering creativity and critical thinking.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/profile.php?id=61566388494506" class="w-10 h-10 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        </a>
+                
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 rounded-full flex items-center justify-center mr-4" style="background-color: rgba(0, 35, 102, 0.1);">
+                                <i class="fas fa-users text-2xl" style="color: var(--primary);"></i>
+                            </div>
+                            <h3 class="text-xl font-bold" style="color: var(--secondary);">Join Our Team</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Interested in journalism, photography, or design? We're always looking for passionate students to join our team. No prior experience necessary—just bring your enthusiasm and willingness to learn!</p>
+                        <a href="https://www.facebook.com/profile.php?id=61566388494506" target="_blank" rel="noopener noreferrer"
+   class="inline-flex items-center border-2 px-6 py-3 rounded-full font-medium hover:bg-blue-50 transition"
+   style="border-color: var(--primary); color: var(--primary);">
+    Apply Now <i class="fas fa-edit ml-2"></i>
+</a>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="https://i.imgur.com/PDQlVwU.jpeg"
+                              alt="An Krus Logo"
+                              class="logo-img">
+                        <span class="heading-font text-xl font-bold">An Krus</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">The Official Student Media Organization of Holy Cross College of Carigara, Incorporated</p>
+                    <p class="text-sm text-gray-500">Write With A Heart</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Sections</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#news" class="text-gray-400 hover:text-white transition">News</a></li>
+                        <li><a href="#features" class="text-gray-400 hover:text-white transition">Features</a></li>
+                        <li><a href="#opinion" class="text-gray-400 hover:text-white transition">Opinion</a></li>
+                        <li><a href="editorial-board#" class="text-gray-400 hover:text-white transition">Editorial Board</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">About</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#editorial-board" class="text-gray-400 hover:text-white transition">Our Team</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">History</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Awards</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Join Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3" style="color: var(--accent);"></i>
+                            <span>Holy Cross College of Carigara Inc.</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3" style="color: var(--accent);"></i>
+                            <span>ankrus@gmail.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3" style="color: var(--accent);"></i>
+                            <span>0930 673 7131</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t footer-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2024 An Krus Student Media Organization. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+
+        // Animation on scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.animate-fadeIn');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+                
+        // Add hover effect to article cards
+        document.querySelectorAll('.article-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '';
+            });
+        });
+                
+        // Add click animation to buttons
+        document.querySelectorAll('button, a[href="#"]').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // News tab functionality
+        document.querySelectorAll('.news-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                document.querySelectorAll('.news-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter articles
+                const category = this.dataset.category;
+                const articles = document.querySelectorAll('.news-article');
+                
+                articles.forEach(article => {
+                    if (category === 'all' || article.dataset.categories.includes(category)) {
+                        article.style.display = 'block';
+                    } else {
+                        article.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
